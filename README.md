@@ -2,7 +2,7 @@
 
 A modern, responsive web application to search for anime and manage a personal watchlist, built with React, Vite, Tailwind CSS, and the AniList GraphQL API.
 
-🔗 **Live Demo:** [View on Vercel](https://VERCEL_LINKIN.vercel.app)
+🔗 **Live Demo:** [View on Vercel](https://anime-tracker-psi-seven.vercel.app)
 
 ## ✨ Features
 - **Live Anime Search:** Fetch real-time anime data (cover images, scores, episode counts) via the AniList GraphQL API.
@@ -19,7 +19,7 @@ A modern, responsive web application to search for anime and manage a personal w
 
 ## 🚀 Run Locally
 ```bash
-git clone [https://github.com/KULLANICI_ADIN/anime-tracker.git](https://github.com/KULLANICI_ADIN/anime-tracker.git)
+git clone [https://github.com/darkwoon/anime-tracker.git](https://github.com/darkwoon/anime-tracker.git)
 cd anime-tracker
 npm install
 npm run dev
