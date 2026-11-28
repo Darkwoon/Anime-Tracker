@@ -1,16 +1,25 @@
-# React + Vite
+# 🎬 Anime Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, responsive web application to search for anime and manage a personal watchlist, built with React, Vite, Tailwind CSS, and the AniList GraphQL API.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [View on Vercel](https://VERCEL_LINKIN.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
+- **Live Anime Search:** Fetch real-time anime data (cover images, scores, episode counts) via the AniList GraphQL API.
+- **Personal Watchlist:** Add and remove anime from your watchlist.
+- **Progress Tracking:** Update watching status (*İzliyorum*, *Tamamladım*, *İzleyeceğim*) and track watched episodes with `+` / `-` controls.
+- **Persistent Storage:** Automatically saves your watchlist to `localStorage` so data persists across page reloads.
+- **Responsive Dark UI:** Clean, mobile-friendly interface styled with Tailwind CSS.
 
-## React Compiler
+## 🛠️ Tech Stack
+- **Frontend:** React, Vite
+- **Styling:** Tailwind CSS
+- **API:** AniList GraphQL API
+- **Deployment:** Vercel
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🚀 Run Locally
+```bash
+git clone [https://github.com/KULLANICI_ADIN/anime-tracker.git](https://github.com/KULLANICI_ADIN/anime-tracker.git)
+cd anime-tracker
+npm install
+npm run dev
