@@ -1,121 +1,279 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [query, setQuery] = useState('')
+  const [animeList, setAnimeList] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [activeTab, setActiveTab] = useState('search') // 'search' | 'watchlist'
+
+  // localStorage'dan kayıtlı listeyi yükle
+  const [watchlist, setWatchlist] = useState(() => {
+    const saved = localStorage.getItem('anime-watchlist')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  // Liste her değiştiğinde localStorage'a kaydet
+  useEffect(() => {
+    localStorage.setItem('anime-watchlist', JSON.stringify(watchlist))
+  }, [watchlist])
+
+  const searchAnime = async (e) => {
+    e.preventDefault()
+    if (!query.trim()) return
+
+    setLoading(true)
+    setError('')
+
+    const graphqlQuery = `
+      query ($search: String) {
+        Page(page: 1, perPage: 12) {
+          media(search: $search, type: ANIME, sort: POPULARITY_DESC) {
+            id
+            title {
+              romaji
+              english
+            }
+            coverImage {
+              large
+            }
+            averageScore
+            episodes
+          }
+        }
+      }
+    `
+
+    try {
+      const res = await fetch('https://graphql.anilist.co', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          query: graphqlQuery,
+          variables: { search: query },
+        }),
+      })
+
+      if (!res.ok) throw new Error('API yanıt vermedi')
+      const json = await res.json()
+      setAnimeList(json.data?.Page?.media || [])
+    } catch (err) {
+      setError('Animeler yüklenirken bir hata oluştu. Tekrar dene.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const addToWatchlist = (anime) => {
+    if (watchlist.some((item) => item.id === anime.id)) return
+    const newItem = {
+      id: anime.id,
+      title: anime.title.english || anime.title.romaji,
+      image: anime.coverImage?.large,
+      score: anime.averageScore ? (anime.averageScore / 10).toFixed(1) : 'N/A',
+      totalEpisodes: anime.episodes || 0,
+      watchedEpisodes: 0,
+      status: 'İzliyorum',
+    }
+    setWatchlist([newItem, ...watchlist])
+  }
+
+  const removeFromWatchlist = (id) => {
+    setWatchlist(watchlist.filter((item) => item.id !== id))
+  }
+
+  const updateStatus = (id, newStatus) => {
+    setWatchlist(
+      watchlist.map((item) =>
+        item.id === id ? { ...item, status: newStatus } : item
+      )
+    )
+  }
+
+  const updateEpisodes = (id, delta) => {
+    setWatchlist(
+      watchlist.map((item) => {
+        if (item.id !== id) return item
+        const next = Math.max(0, item.watchedEpisodes + delta)
+        const capped = item.totalEpisodes ? Math.min(next, item.totalEpisodes) : next
+        return { ...item, watchedEpisodes: capped }
+      })
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div className="min-h-screen bg-slate-950 text-slate-100 p-6">
+      <div className="max-w-5xl mx-auto">
+        <header className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-indigo-400 mb-2">
+            Anime Tracker
+          </h1>
+          <p className="text-slate-400">
+            Anime ara, keşfet ve kendi izleme listeni takip et
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        {/* Sekmeler */}
+        <div className="flex justify-center gap-4 mb-8">
+          <button
+            onClick={() => setActiveTab('search')}
+            className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
+              activeTab === 'search'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+            }`}
+          >
+            🔍 Anime Ara
+          </button>
+          <button
+            onClick={() => setActiveTab('watchlist')}
+            className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
+              activeTab === 'watchlist'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+            }`}
+          >
+            📌 Listem ({watchlist.length})
+          </button>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        {/* ARAMA SEKMESİ */}
+        {activeTab === 'search' && (
+          <>
+            <form onSubmit={searchAnime} className="flex gap-3 max-w-xl mx-auto mb-10">
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Anime adı yaz... (örn: Naruto, One Piece)"
+                className="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-indigo-500"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold transition cursor-pointer disabled:opacity-50"
+              >
+                {loading ? 'Aranıyor...' : 'Ara'}
+              </button>
+            </form>
+
+            {error && <p className="text-center text-red-400 mb-6">{error}</p>}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {animeList.map((anime) => {
+                const isAdded = watchlist.some((item) => item.id === anime.id)
+                return (
+                  <div
+                    key={anime.id}
+                    className="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 hover:border-indigo-500 transition flex flex-col"
+                  >
+                    <img
+                      src={anime.coverImage?.large}
+                      alt={anime.title.english || anime.title.romaji}
+                      className="w-full h-64 object-cover"
+                    />
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <h2 className="font-semibold text-base line-clamp-2 mb-2">
+                          {anime.title.english || anime.title.romaji}
+                        </h2>
+                        <div className="flex justify-between text-xs text-slate-400">
+                          <span>⭐ {anime.averageScore ? (anime.averageScore / 10).toFixed(1) : 'N/A'}</span>
+                          <span>{anime.episodes ? `${anime.episodes} bölüm` : '? bölüm'}</span>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => addToWatchlist(anime)}
+                        disabled={isAdded}
+                        className={`w-full py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
+                          isAdded
+                            ? 'bg-emerald-900/50 text-emerald-400 border border-emerald-700 cursor-default'
+                            : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                        }`}
+                      >
+                        {isAdded ? '✓ Listende' : '+ Listeme Ekle'}
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </>
+        )}
+
+        {/* LİSTEM SEKMESİ */}
+        {activeTab === 'watchlist' && (
+          <div>
+            {watchlist.length === 0 ? (
+              <p className="text-center text-slate-400 py-12">
+                Listen henüz boş. "Anime Ara" sekmesinden sevdiğin animeleri ekleyebilirsin.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                {watchlist.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 flex flex-col"
+                  >
+                    <div className="flex gap-4 p-4">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-20 h-28 object-cover rounded-lg shrink-0"
+                      />
+                      <div className="flex-1 flex flex-col justify-between">
+                        <h3 className="font-semibold text-sm line-clamp-2">{item.title}</h3>
+                        <select
+                          value={item.status}
+                          onChange={(e) => updateStatus(item.id, e.target.value)}
+                          className="mt-2 bg-slate-800 text-xs text-slate-200 px-2 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500"
+                        >
+                          <option value="İzliyorum">İzliyorum</option>
+                          <option value="Tamamladım">Tamamladım</option>
+                          <option value="İzleyeceğim">İzleyeceğim</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="px-4 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="text-slate-400">Bölüm:</span>
+                        <button
+                          onClick={() => updateEpisodes(item.id, -1)}
+                          className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer"
+                        >
+                          -
+                        </button>
+                        <span className="font-semibold min-w-[40px] text-center">
+                          {item.watchedEpisodes} / {item.totalEpisodes || '?'}
+                        </span>
+                        <button
+                          onClick={() => updateEpisodes(item.id, 1)}
+                          className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer"
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <button
+                        onClick={() => removeFromWatchlist(item.id)}
+                        className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
+                      >
+                        Kaldır
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   )
 }
 
