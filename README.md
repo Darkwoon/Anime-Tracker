@@ -19,7 +19,7 @@ A modern, responsive web application to search for anime and manage a personal w
 
 ## 🚀 Run Locally
 ```bash
-git clone https://github.com/darkwoon/anime-tracker.git
+git clone https://github.com/Darkwoon/anime-tracker.git
 cd anime-tracker
 npm install
 npm run dev
