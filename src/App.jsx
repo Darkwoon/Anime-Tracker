@@ -105,7 +105,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#9edbd1] text-slate-100 p-6">
+    <div className="min-h-screen bg-[#FFC5D3] text-slate-100 p-6">
       <div className="max-w-5xl mx-auto">
         <header className="text-center mb-8">
           <h1 className="text-4xl font-bold text-indigo-400 mb-2">
