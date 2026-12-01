@@ -120,6 +120,7 @@ function App() {
         <div className="flex justify-center gap-4 mb-8">
           <button
             onClick={() => setActiveTab('search')}
+            style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.5)' }}
             className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
               activeTab === 'search'
                 ? 'bg-indigo-600 text-white'
