@@ -123,7 +123,7 @@ function App() {
             style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.5)' }}
             className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
               activeTab === 'search'
-                ? 'bg-indigo-600 text-white'
+                ? 'bg-[#e3a8b7] text-white'
                 : 'bg-[#e6c3cc] text-slate-100 hover:text-white border border-slate-500'
             }`}
           >
@@ -131,10 +131,11 @@ function App() {
           </button>
           <button
             onClick={() => setActiveTab('watchlist')}
+            style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.5)' }}
             className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
               activeTab === 'watchlist'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                ? 'bg-[#e3a8b7] text-white'
+                : 'bg-[#e6c3cc] text-slate-100 hover:text-white border border-slate-500'
             }`}
           >
             📌 Listem ({watchlist.length})
@@ -149,7 +150,7 @@ function App() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Anime adı yaz... (örn: Naruto, One Piece)"
+                placeholder="Anime adı yaz... (örn: One Piece, Demon Slayer)"
                 className="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-indigo-500"
               />
               <button
