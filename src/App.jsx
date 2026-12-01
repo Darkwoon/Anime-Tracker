@@ -123,7 +123,7 @@ function App() {
             className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
               activeTab === 'search'
                 ? 'bg-indigo-600 text-white'
-                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                : 'bg-[#FFD6E0] text-slate-400 hover:text-white border border-slate-800'
             }`}
           >
             🔍 Anime Ara
