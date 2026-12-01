@@ -105,10 +105,10 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFF8E1] text-slate-100 p-6">
+    <div className="min-h-screen bg-[#D1C4E9] text-slate-100 p-6">
       <div className="max-w-5xl mx-auto">
         <header className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-[#A3C4BC] mb-2">
+          <h1 className="text-4xl font-bold text-[#B3E5FC] mb-2">
             Anime Tracker
           </h1>
           <p className="text-slate-400">
