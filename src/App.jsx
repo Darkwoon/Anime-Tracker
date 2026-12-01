@@ -111,7 +111,7 @@ function App() {
           <h1 className="text-4xl font-bold text-[#B3E5FC] mb-2 drop-shadow-[0_2px_3px_rgba(0,0,0,0.4)]">
             Anime Tracker
           </h1>
-          <p className="text-slate-400">
+          <p className="text-slate-800">
             Anime ara, keşfet ve kendi izleme listeni takip et
           </p>
         </header>
