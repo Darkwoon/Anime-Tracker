@@ -246,7 +246,7 @@ function App() {
                         <span className="text-[#6b5b7b]">Bölüm:</span>
                         <button
                           onClick={() => updateEpisodes(item.id, -1)}
-                          className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer"
+                          className="w-6 h-6 rounded bg-[#d6f0f5] hover:bg-[#bce3eb] text-[#2c6e7f] font-bold cursor-pointer"
                         >
                           -
                         </button>
