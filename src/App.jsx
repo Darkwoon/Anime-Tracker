@@ -228,11 +228,11 @@ function App() {
                         className="w-20 h-28 object-cover rounded-lg shrink-0"
                       />
                       <div className="flex-1 flex flex-col justify-between">
-                        <h3 className="font-semibold text-sm line-clamp-2">{item.title}</h3>
+                        <h3 className="font-semibold text-[#4a3b5c] line-clamp-2">{item.title}</h3>
                         <select
                           value={item.status}
                           onChange={(e) => updateStatus(item.id, e.target.value)}
-                          className="mt-2 bg-slate-800 text-xs text-[#4a3b5c] px-2 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500"
+                          className="mt-2 bg-slate-800 text-xs text-[slate-200] px-2 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500"
                         >
                           <option value="İzliyorum">İzliyorum</option>
                           <option value="Tamamladım">Tamamladım</option>
