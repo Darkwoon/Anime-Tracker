@@ -124,7 +124,7 @@ function App() {
             className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
               activeTab === 'search'
                 ? 'bg-[#78bfcf] text-white'
-                : 'bg-[#e3a8b7] text-slate-100 hover:text-white border border-slate-500'
+                : 'bg-[#e392f7] text-slate-100 hover:text-white border border-slate-500'
             }`}
           >
             🔍 Anime Ara
@@ -135,7 +135,7 @@ function App() {
             className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
               activeTab === 'watchlist'
                 ? 'bg-[#78bfcf] text-white'
-                : 'bg-[#e3a8b7] text-slate-100 hover:text-white border border-slate-500'
+                : 'bg-[#e392f7] text-slate-100 hover:text-white border border-slate-500'
             }`}
           >
             📌 Listem ({watchlist.length})
