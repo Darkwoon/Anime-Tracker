@@ -255,7 +255,7 @@ function App() {
                         </span>
                         <button
                           onClick={() => updateEpisodes(item.id, 1)}
-                          className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer"
+                          className="w-6 h-6 rounded bg-[#d6f0f5] hover:bg-[#bce3eb] text-[#2c6e7f] font-bold cursor-pointer"
                         >
                           +
                         </button>
@@ -263,7 +263,7 @@ function App() {
 
                       <button
                         onClick={() => removeFromWatchlist(item.id)}
-                        className="text-xs text-red-400 hover:text-red-300 cursor-pointer"
+                        className="text-xs text-[#e06c88] hover:text-[#c84b6a] cursor-pointer"
                       >
                         Kaldır
                       </button>
