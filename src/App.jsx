@@ -151,7 +151,7 @@ function App() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Anime adı yaz... (örn: One Piece, Demon Slayer)"
-                className="flex-1 px-4 py-3 rounded-xl bg-[#ffc2d9] border border-slate-700 focus:outline-none focus:border-indigo-500"
+                className="flex-1 px-4 py-3 rounded-xl bg-[#ffc2d9] text-slate-800 border border-slate-700 focus:outline-none focus:border-indigo-500"
               />
               <button
                 type="submit"
