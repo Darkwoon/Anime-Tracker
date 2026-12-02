@@ -241,7 +241,7 @@ function App() {
                       </div>
                     </div>
 
-                    <div className="px-4 py-3 bg-[#fce4f0] border-t border-[#f5cbe0] flex items-center justify-between">
+                    <div className="px-4 py-3 bg-[#f3e8ff] border-t border-[#e4d0fa] flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs">
                         <span className="text-[#6b5b7b]">Bölüm:</span>
                         <button
