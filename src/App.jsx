@@ -156,7 +156,7 @@ function App() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-3 rounded-xl bg-[#ffc2d9] text-slate-700 hover:bg-[#78bfcf] font-semibold transition cursor-pointer disabled:opacity-50"
+                className="px-6 py-3 rounded-xl bg-[#fcb1ce] text-slate-700 hover:bg-[#78bfcf] font-semibold transition cursor-pointer disabled:opacity-50"
               >
                 {loading ? 'Aranıyor...' : 'Ara'}
               </button>
