@@ -219,7 +219,7 @@ function App() {
                 {watchlist.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 flex flex-col"
+                    className="bg-[#fff7fb] rounded-xl overflow-hidden border border-[#f3d1e4] shadow-md shadow-pink-200/50 flex flex-col"
                   >
                     <div className="flex gap-4 p-4">
                       <img
