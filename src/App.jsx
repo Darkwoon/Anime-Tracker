@@ -243,7 +243,7 @@ function App() {
 
                     <div className="px-4 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="text-slate-400">Bölüm:</span>
+                        <span className="text-[#6b5b7b]">Bölüm:</span>
                         <button
                           onClick={() => updateEpisodes(item.id, -1)}
                           className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer"
