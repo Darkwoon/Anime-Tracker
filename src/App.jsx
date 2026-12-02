@@ -232,7 +232,7 @@ function App() {
                         <select
                           value={item.status}
                           onChange={(e) => updateStatus(item.id, e.target.value)}
-                          className="mt-2 bg-slate-800 text-xs text-slate-200 px-2 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500"
+                          className="mt-2 bg-slate-800 text-xs text-[#4a3b5c] px-2 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-indigo-500"
                         >
                           <option value="İzliyorum">İzliyorum</option>
                           <option value="Tamamladım">Tamamladım</option>
