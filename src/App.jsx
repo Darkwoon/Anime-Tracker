@@ -211,7 +211,7 @@ function App() {
         {activeTab === 'watchlist' && (
           <div>
             {watchlist.length === 0 ? (
-              <p className="text-center text-slate-400 py-12">
+              <p className="text-center text-slate-700 py-12">
                 Listen henüz boş. "Anime Ara" sekmesinden sevdiğin animeleri ekleyebilirsin.
               </p>
             ) : (
