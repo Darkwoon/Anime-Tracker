@@ -104,6 +104,19 @@ function App() {
     )
   }
 
+  const setEpisodeCount = (id, value) => {
+    const parsed = parseInt(value, 10)
+    const num = isNaN(parsed) ? 0 : Math.max(0, parsed)
+
+    setWatchlist(
+      watchlist.map((item) => {
+        if (item.id !== id) return item
+        const capped = item.totalEpisodes ? Math.min(num, item.totalEpisodes) : num
+        return { ...item, watchedEpisodes: capped }
+      })
+    )
+  }
+
   return (
     <div className="min-h-screen bg-[#ffd4e5] text-slate-100 p-6">
       <div className="max-w-5xl mx-auto">
