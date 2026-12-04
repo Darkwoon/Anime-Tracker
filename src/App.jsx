@@ -110,7 +110,7 @@ function App() {
         <header className="text-center mb-8">
           <h1 
           style={{ WebkitTextStroke: '0.8px rgba(0, 0, 0, 0.7)', paintOrder: 'stroke fill' }}
-          className="text-4xl font-bold text-[#ff80f0] mb-2 drop-shadow-[0_2px_3px_rgba(0,0,0,0.2)]">
+          className="text-4xl font-bold text-[#ed6bde] mb-2 drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)]">
             Anime Tracker
           </h1>
           <p className="text-slate-700">
