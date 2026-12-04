@@ -170,7 +170,7 @@ function App() {
                 return (
                   <div
                     key={anime.id}
-                    className="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 hover:border-indigo-500 transition flex flex-col"
+                    className="bg-[#ffe6f2] rounded-xl overflow-hidden border border-[#f3d1e4] hover:border-[#cfa8e0] transition flex flex-col"
                   >
                     <img
                       src={anime.coverImage?.large}
@@ -179,10 +179,10 @@ function App() {
                     />
                     <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                       <div>
-                        <h2 className="font-semibold text-base line-clamp-2 mb-2">
+                        <h2 className="font-semibold text-base text-[#4a3b5c] line-clamp-2 mb-2">
                           {anime.title.english || anime.title.romaji}
                         </h2>
-                        <div className="flex justify-between text-xs text-slate-400">
+                        <div className="flex justify-between text-xs text-[#6b5b7b]">
                           <span>⭐ {anime.averageScore ? (anime.averageScore / 10).toFixed(1) : 'N/A'}</span>
                           <span>{anime.episodes ? `${anime.episodes} bölüm` : '? bölüm'}</span>
                         </div>
@@ -193,8 +193,8 @@ function App() {
                         disabled={isAdded}
                         className={`w-full py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${
                           isAdded
-                            ? 'bg-emerald-900/50 text-emerald-400 border border-emerald-700 cursor-default'
-                            : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                            ? 'bg-[#d6f5e3] text-[#2b6e49] border border-[#a8e6c3] cursor-default'
+                            : 'bg-[#78bfcf] hover:bg-[#63aec0] text-white'
                         }`}
                       >
                         {isAdded ? '✓ Listende' : '+ Listeme Ekle'}
