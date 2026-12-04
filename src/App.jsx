@@ -265,9 +265,20 @@ function App() {
                         >
                           -
                         </button>
-                        <span className="font-semibold min-w-[40px] text-center">
-                          {item.watchedEpisodes} / {item.totalEpisodes || '?'}
-                        </span>
+                        
+                        <input
+                          type="number"
+                          min="0"
+                          max={item.totalEpisodes || undefined}
+                          value={item.watchedEpisodes || ''}
+                          placeholder="0"
+                          onChange={(e) => setEpisodeCount(item.id, e.target.value)}
+                          className="w-12 h-6 text-center rounded bg-white/90 text-[#4a3b5c] placeholder:text-[#4a3b5c] font-semibold border border-[#b689cc] focus:outline-none focus:border-[#78bfcf] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        />
+                        <span className="font-semibold text-[#4a3b5c]">
+                          / {item.totalEpisodes || '?'}
+                        </span>       
+
                         <button
                           onClick={() => updateEpisodes(item.id, 1)}
                           className="w-6 h-6 rounded bg-[#d6f0f5] hover:bg-[#bce3eb] text-[#2c6e7f] font-bold cursor-pointer"
