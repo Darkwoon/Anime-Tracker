@@ -98,25 +98,28 @@ function App() {
       watchlist.map((item) => {
         if (item.id !== id) return item
         const next = Math.max(0, item.watchedEpisodes + delta)
-        const capped = item.totalEpisodes ? Math.min(next, item.totalEpisodes) : next
+        const maxLimit = item.totalEpisodes || 9999
+        const capped = Math.min(next, maxLimit)
         return { ...item, watchedEpisodes: capped }
       })
     )
   }
 
   const setEpisodeCount = (id, value) => {
-    const parsed = parseInt(value, 10)
+    const limited = value.slice(0, 4) // En fazla 4 karakter alır (9999)
+    const parsed = parseInt(limited, 10)
     const num = isNaN(parsed) ? 0 : Math.max(0, parsed)
 
     setWatchlist(
       watchlist.map((item) => {
         if (item.id !== id) return item
-        const capped = item.totalEpisodes ? Math.min(num, item.totalEpisodes) : num
+        const maxLimit = item.totalEpisodes || 9999
+        const capped = Math.min(num, maxLimit)
         return { ...item, watchedEpisodes: capped }
       })
     )
   }
-
+  
   return (
     <div className="min-h-screen bg-[#ffd4e5] text-slate-100 p-6">
       <div className="max-w-5xl mx-auto">
@@ -265,7 +268,7 @@ function App() {
                         >
                           -
                         </button>
-                        
+
                         <input
                           type="number"
                           min="0"
