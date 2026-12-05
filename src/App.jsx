@@ -106,9 +106,9 @@ function App() {
   }
 
   const setEpisodeCount = (id, value) => {
-    const limited = value.slice(0, 4) // En fazla 4 karakter alır (9999)
-    const parsed = parseInt(limited, 10)
-    const num = isNaN(parsed) ? 0 : Math.max(0, parsed)
+    const digitsOnly = value.replace(/\D/g, '').slice(0, 4)
+    const parsed = parseInt(digitsOnly, 10)
+    const num = isNaN(parsed) ? 0 : parsed
 
     setWatchlist(
       watchlist.map((item) => {
@@ -270,13 +270,12 @@ function App() {
                         </button>
 
                         <input
-                          type="number"
-                          min="0"
-                          max={item.totalEpisodes || 9999}
+                          type="text"
+                          inputMode="numeric"
                           value={item.watchedEpisodes || ''}
                           placeholder="0"
                           onChange={(e) => setEpisodeCount(item.id, e.target.value)}
-                          className="w-12 h-6 text-center rounded bg-white/90 text-[#4a3b5c] placeholder:text-[#4a3b5c]/50 focus:placeholder-transparent font-semibold border border-[#b689cc] focus:outline-none focus:border-[#78bfcf] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                          className="w-12 h-6 text-center rounded bg-white/90 text-[#4a3b5c] placeholder:text-[#4a3b5c] focus:placeholder-transparent font-semibold border border-[#b689cc] focus:outline-none focus:border-[#78bfcf]"
                         />                          
                     
                         <span className="font-semibold text-[#4a3b5c]">
