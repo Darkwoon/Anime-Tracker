@@ -302,7 +302,7 @@ function App() {
 
                       <button
                         onClick={() => removeFromWatchlist(item.id)}
-                        className="text-xs font-semibold px-2.5 h-6 rounded bg-white/90 hover:bg-white text-[#f73636] hover:text-[#c84b6a] border border-[#b689cc] transition cursor-pointer"
+                        className="text-xs font-semibold px-2.5 h-6 rounded-lg bg-white/90 hover:bg-white text-[#f73636] hover:text-[#c84b6a] border border-[#b689cc] transition cursor-pointer"
                       >
                         Kaldır
                       </button>
