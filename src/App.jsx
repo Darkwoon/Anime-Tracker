@@ -119,6 +119,54 @@ function App() {
       })
     )
   }
+
+  // İzleme süresi takibi ************
+
+  const [totalWatchSeconds, setTotalWatchSeconds] = useState(() => {
+    const saved = localStorage.getItem('anime-watch-seconds')
+    return saved ? parseInt(saved, 10) : 0
+  })
+  const [isTracking, setIsTracking] = useState(false)
+  const [sessionStart, setSessionStart] = useState(null)
+  const [now, setNow] = useState(Date.now())
+  const [trackingAnime, setTrackingAnime] = useState('Genel')
+
+  useEffect(() => {
+    localStorage.setItem('anime-watch-seconds', totalWatchSeconds.toString())
+  }, [totalWatchSeconds])
+
+  useEffect(() => {
+    if (!isTracking) return
+    const interval = setInterval(() => {
+      setNow(Date.now())
+    }, 1000)
+    return () => clearInterval(interval)
+  }, [isTracking])
+
+  const toggleTracking = () => {
+    if (!isTracking) {
+      const current = Date.now()
+      setSessionStart(current)
+      setNow(current)
+      setIsTracking(true)
+    } else {
+      const elapsed = sessionStart ? Math.floor((Date.now() - sessionStart) / 1000) : 0
+      setTotalWatchSeconds((prev) => prev + elapsed)
+      setSessionStart(null)
+      setIsTracking(false)
+    }
+  }
+
+  const currentSessionSeconds =
+    isTracking && sessionStart ? Math.max(0, Math.floor((now - sessionStart) / 1000)) : 0
+  const displayedSeconds = totalWatchSeconds + currentSessionSeconds
+
+  const formatWatchTime = (secs) => {
+    const h = Math.floor(secs / 3600)
+    const m = Math.floor((secs % 3600) / 60)
+    const s = secs % 60
+    return `${h} sa ${m} dk ${s} sn`
+  }
   
   return (
     <div className="min-h-screen bg-[#ffd4e5] text-slate-100 p-6">
