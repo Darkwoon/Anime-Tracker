@@ -139,10 +139,10 @@ function App() {
           <button
             onClick={() => setActiveTab('search')}
             style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.5)' }}
-            className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer border ${
               activeTab === 'search'
-                ? 'bg-[#78bfcf] text-white'
-                : 'bg-[#e392f7] text-slate-100 hover:text-white border border-slate-500'
+                ? 'bg-[#78bfcf] text-white border-slate-600'
+                : 'bg-[#e392f7] text-slate-100 hover:text-white border-transparent'
             }`}
           >
             🔍 Anime Ara
@@ -150,10 +150,10 @@ function App() {
           <button
             onClick={() => setActiveTab('watchlist')}
             style={{ textShadow: '1px 1px 2px rgba(0, 0, 0, 0.5)' }}
-            className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer ${
+            className={`px-5 py-2.5 rounded-xl font-semibold transition cursor-pointer border ${
               activeTab === 'watchlist'
-                ? 'bg-[#78bfcf] text-white'
-                : 'bg-[#e392f7] text-slate-100 hover:text-white border border-slate-500'
+                ? 'bg-[#78bfcf] text-white border-slate-600'
+                : 'bg-[#e392f7] text-slate-100 hover:text-white border-transparent'
             }`}
           >
             📌 Listem ({watchlist.length})
