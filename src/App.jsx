@@ -274,6 +274,16 @@ function App() {
                           inputMode="numeric"
                           value={item.watchedEpisodes || ''}
                           placeholder="0"
+                          onKeyDown={(e) => {
+                            if (
+                              !/[0-9]/.test(e.key) &&
+                              !['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter'].includes(e.key) &&
+                              !e.ctrlKey &&
+                              !e.metaKey
+                            ) {
+                              e.preventDefault()
+                            }
+                          }}     
                           onChange={(e) => setEpisodeCount(item.id, e.target.value)}
                           className="w-12 h-6 text-center rounded bg-white/90 text-[#4a3b5c] placeholder:text-[#4a3b5c] focus:placeholder-transparent font-semibold border border-[#b689cc] focus:outline-none focus:border-[#78bfcf]"
                         />                          
