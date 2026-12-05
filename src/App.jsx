@@ -134,7 +134,8 @@ function App() {
           </p>
         </header>
 
-        {/* Sekmeler */}
+        {/* Sekmeler */}       
+
         <div className="flex justify-center gap-4 mb-8">
           <button
             onClick={() => setActiveTab('search')}
@@ -158,6 +159,50 @@ function App() {
           >
             📌 Listem ({watchlist.length})
           </button>
+        </div>
+
+        {/* İZLEME SAYACI  */}
+
+        <div className="max-w-2xl mx-auto mb-8 px-5 py-3.5 rounded-2xl bg-[#ffe6f2] border border-[#f3d1e4] shadow-md shadow-pink-200/50 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="text-xl">⏱️</span>
+            <div>
+              <p className="text-xs text-[#6b5b7b] font-medium">
+                Toplam Anime İzleme Süresi {isTracking && <span className="text-[#2b6e49] font-semibold">• Kaydediliyor</span>}
+              </p>
+              <p className="text-lg font-bold text-[#4a3b5c]">
+                {formatWatchTime(displayedSeconds)}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {/* Hangi animeyi izlediğini seçme kutusu */}
+            <select
+              value={trackingAnime}
+              onChange={(e) => setTrackingAnime(e.target.value)}
+              className="bg-[#f4ebff] text-xs text-[#5b427a] px-2.5 py-2 rounded-xl border border-[#dec9fa] focus:outline-none max-w-[140px]"
+            >
+              <option value="Genel">Genel İzleme</option>
+              {watchlist.map((anime) => (
+                <option key={anime.id} value={anime.title}>
+                  {anime.title}
+                </option>
+              ))}
+            </select>
+
+            {/* Aç / Kapat Butonu */}
+            <button
+              onClick={toggleTracking}
+              className={`px-4 py-2 rounded-xl text-xs font-semibold text-white transition cursor-pointer shadow-xs ${
+                isTracking
+                  ? 'bg-[#e06c88] hover:bg-[#c84b6a]'
+                  : 'bg-[#78bfcf] hover:bg-[#63aec0]'
+              }`}
+            >
+              {isTracking ? '⏸ Durdur' : '▶ Başlat'}
+            </button>
+          </div>
         </div>
 
         {/* ARAMA SEKMESİ */}
